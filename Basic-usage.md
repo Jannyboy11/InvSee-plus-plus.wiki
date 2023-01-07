@@ -1,5 +1,3 @@
-## Basic usage
-
 ### Creating a spectator inventory
 
 #### Spectating the player's main inventory
