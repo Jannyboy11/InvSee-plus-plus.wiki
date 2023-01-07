@@ -53,8 +53,8 @@ Let's go over some of the types now. The API method `mainSpectatorInventory` ret
 
 #### SpectateResponse
 Next up the `SpectateResponse` is a [sum type](https://en.wikipedia.org/wiki/Tagged_union) of two cases:
-1. The inventory could be created successfully, in which case `response.isSuccess()` returns true and it is safe to call `response.getInventory()`.
-2. The inventory could not be created, in which case `response.isSuccess()` return false and it is safe to call `response.getReason()`.
+1. The inventory could be created successfully, in which case `response.isSuccess()` returns `true` and it is safe to call `response.getInventory()`.
+2. The inventory could not be created, in which case `response.isSuccess()` return `false` and it is safe to call `response.getReason()`.
 
 You can think of SpectateResponse<T> as similar to java.util.Optional<T>, but with some additional information, should the optional be empty (the NotCreatedReason). Functional programmers may also recognise `SpectateResponse<MainSpectatorInventory>` as `Either<NotCreatedReason, MainSpectatorInventory>`.
 
