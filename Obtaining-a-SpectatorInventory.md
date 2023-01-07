@@ -10,34 +10,42 @@ import com.janboerman.invsee.spigot.api.InvseeAPI;
 import com.janboerman.invsee.spigot.api.MainSpectatorInventory;
 import com.janboerman.invsee.spigot.api.response.*;
 
-public void createSpectatorInventory(InvseeAPI api, String targetPlayerName) {
-    CompletableFuture<SpectateResponse<MainSpectatorInventory>> future = api.mainSpectatorInventory(targetPlayerName);
-    future.whenComplete((response, error) -> {
-        // The future completes in the server's primary thread, so it's safe to use Bukkit API methods.
+public class MyClass {
 
-        // Check whether an inventory could be created successfully:
-        if (error == null) {
-            if (response.isSuccess()) {
-                // Success!
-                MainSpectatorInventory spectatorInventory = response.getInventory();
+    private final MyPlugin myPlugin;
 
-                // Now do whatever you want! :)
+    public MyClass(MyPlugin myPlugin) { this.myPlugin = myPlugin; }
 
-                // For example, have an admin open it:
-                // org.bukkit.entity.Player adminPlayer = ...
-                // adminPlayer.openInventory(spectatorInventory);
+    public void createSpectatorInventory(InvseeAPI api, String targetPlayerName) {
+        CompletableFuture<SpectateResponse<MainSpectatorInventory>> future = api.mainSpectatorInventory(targetPlayerName);
+        future.whenComplete((response, error) -> {
+            // The future completes in the server's primary thread, so it's safe to use Bukkit API methods.
+    
+            // Check whether an inventory could be created successfully:
+            if (error == null) {
+                if (response.isSuccess()) {
+                    // Success!
+                    MainSpectatorInventory spectatorInventory = response.getInventory();
 
+                    // Now do whatever you want! :)
+
+                    // For example, have an admin open it:
+                    // org.bukkit.entity.Player adminPlayer = ...
+                    // adminPlayer.openInventory(spectatorInventory);
+
+                } else {
+                    // The spectator inventory could not be created - this has a reason:
+                    NotCreatedReason reason = response.getReason();
+                    // Might want to use this reason in your diagnostics, e.g. customise a reply to a CommandSender, or log it.
+                }
             } else {
-                // The spectator inventory could not be created - this has a reason:
-                NotCreatedReason reason = response.getReason();
-                // Might want to use this reason in your diagnostics, e.g. customise a reply to a CommandSender, or log it.
+                // A Java exception occurred when trying to create the inventory.
+                // This should not occur, but if it does, here is an example of how to handle it:
+                myPlugin.getLogger().log(Level.SEVERE, "Error when creating spectator inventory for: " + targetPlayerName, error);
             }
-        } else {
-            // A Java exception occurred when trying to create the inventory.
-            // This should not occur, but if it does, here is an example of how to handle it:
-            myPlugin.getLogger().log(Level.SEVERE, "Error when creating spectator inventory for: " + targetPlayerName, error);
         }
     }
+
 }
 ```
 
