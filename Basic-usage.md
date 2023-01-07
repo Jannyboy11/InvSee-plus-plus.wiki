@@ -67,9 +67,10 @@ SpectateResponse
 +--Succeed (with SpectatorInventory)
 +--Fail (with NotCreatedReason)
 
-SpectatorInventory
-+--MainSpectatorInventory
-+--EnderSpectatorInventory
+org.bukkit.inventory.Inventory
++--SpectatorInventory
+   +--MainSpectatorInventory
+   +--EnderSpectatorInventory
 
 NotCreatedReason
 +--TargetDoesNotExist
