@@ -17,5 +17,6 @@ EnderSpectatorInventory enderChest= ...
 api.saveEnderChest(enderChest);
 ```
 
-`InvseeAPI#saveInventory` and `InvseeAPI#saveEnderChest` return a `CompletableFuture<Void>` - this future completes successfully when the inventory is actually saved.
+`InvseeAPI#saveInventory` and `InvseeAPI#saveEnderChest` return a `CompletableFuture<Void>` - this future completes successfully when the inventory is actually saved. InvSee++ calls these methods itself on an `InventoryCloseEvent`, meaning you won't have to do this yourself if all that you do is using the SpectatorInventory to have an admin player spectate a regular player.
+
 
