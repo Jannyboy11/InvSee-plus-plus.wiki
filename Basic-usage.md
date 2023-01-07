@@ -88,4 +88,4 @@ InvSee++ responds with these reasons in the following cases:
 - `UnknownReason`: This reason is currently used by the `SpectateResponse#fromOptional(java.util.Optional)` factory method, but this is not currently used inside InvSee++ itself.
 
 ### Spectating the player's enderchest
-Instead of calling `api.mainSpectatorInventory(targetName)` you simply call `api.enderSpectatorInventory`. Instead of a `SpectateResponse<MainSpectatorInventory>` you now get a `SpectateResponse<EnderSpectatorInventory>`. Easy as that! 😁
+Instead of calling `api.mainSpectatorInventory(targetName)` you simply call `api.enderSpectatorInventory(targetName)`. Instead of a `SpectateResponse<MainSpectatorInventory>` you now get a `SpectateResponse<EnderSpectatorInventory>`. Easy as that! 😁
