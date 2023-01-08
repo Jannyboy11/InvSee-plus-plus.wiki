@@ -96,5 +96,15 @@ By default, the order of items of a MainSpectatorInventory is as follows:
 When we use this mirror to create a MainSpectatorInventory, we get the following result:
 ![image](https://user-images.githubusercontent.com/27810652/211175165-02cc5c87-5ded-472a-8726-ab2d22ff433f.png)
 
+We also note that EnderChestSlot has 54 enum constants, that is because the [Purpur](https://purpurmc.org/) server implemenation supports ender chests up to size 54! On regular CraftBukkit/Spigot/Paper, only the first 27 slots are used.
+
 **Imporatant** Note that Mirrors only change the *perspective* of admin players - they DO NOT change the order of slots of the SpectatorInventory. This means it is completely safe to assume that `mainSpectatorInventory.getItem(PlayerInventorySlot.ARMOUR_BOOTS.defaultIndex())` will *always* return the ItemStack at the boots armour slot!
+
+### Going one step further.
+
+We've now learned how we can customise the default properties of spectator inventories, but it is also possible to customise those properties on a per-window basis! In other words, it is possible for two different admin players to spectate the same target player simultaniously, both using different inventory titles and mirrors!
+To achieve this, use the Api methods:
+- `InvseeAPI#spectateInventory(Player spectator, String targetName, String title, boolean offlineSupport, Mirror<PlayerInventorySlot> mirror)`
+- `InvseeAPI#spectateEnderChest(Player spectator, String targetName, String title, boolean offlineSupport, Mirror<EnderChestSlot> mirror)`
+Both of these methods return a CompletableFuture<Void>, meaning that the Api deals with NotCreatedReasons internally.
 
