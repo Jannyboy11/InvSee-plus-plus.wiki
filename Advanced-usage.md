@@ -54,20 +54,22 @@ public class DatabaseStrategy implements UUIDResolveStrategy {
     public CompletableFuture<Optional<UUID>> resolveUniqueId(String userName) {
         //hypothetical SQL example
         return CompletableFuture.supplyAsync(() -> {
-            Connection connection = session.getConnection();
-            PreparedStatement statement = connection.prepareStatement("SELECT uuid FROM users WHERE name = ?;");
-            statement.setString(1, userName);
-            ResultSet resultSet = statement.executeQuery();
-            UUID found = null;
-            while (resultSet.next()) {
-                if (found == null) {
-                    found = (UUID) resultSet.getObject(1);
-                } else {
-                    //duplicate
-                    return Optional.empty();
+            try (Connection connection = session.getConnection();
+                PreparedStatement statement = connection.prepareStatement("SELECT uuid FROM users WHERE name = ?;")) {
+                statement.setString(1, userName);
+                try (ResultSet resultSet = statement.executeQuery()) {
+                    UUID found = null;
+                    while (resultSet.next()) {
+                        if (found == null) {
+                            found = (UUID) resultSet.getObject(1);
+                        } else {
+                            //duplicate
+                            return Optional.empty();
+                        }
+                    }
+                    return Optional.ofNullable(found);
                 }
             }
-            return Optional.ofNullable(found);
         }, async);
     }
 
