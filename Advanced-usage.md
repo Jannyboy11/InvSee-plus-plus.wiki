@@ -36,9 +36,10 @@ Say for example, that you are running your own player database, you could implem
 ```java
 package com.example;
 
+import com.janboerman.invsee.spigot.api.resolve.UUIDResolveStrategy;
 import java.sql.*;
 import java.util.concurrent.*;
-import java.util.UUID;
+import java.util.*;
 
 public class DatabaseStrategy implements UUIDResolveStrategy {
 
