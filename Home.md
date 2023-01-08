@@ -1,7 +1,7 @@
 # Welcome to the InvSee++ wiki!
 
 This is where you can find information on the InvSee++ API. This wiki contains code examples and how-tos.
-Note that the API is licensed under the [LGPLv2.1](https://github.com/Jannyboy11/InvSee-plus-plus/blob/master/LICENSE.txt), meaning it is free to use, modify and distribute. Using the API from your own plugin does not require you to adopt the same license. :)
+Note that the API is licensed under the [LGPLv2.1](https://github.com/Jannyboy11/InvSee-plus-plus/blob/master/LICENSE.txt), meaning it is free to use, modify and distribute. Using the API from your own plugin does not require you to adopt the same license. 😄
 
 ## Getting your instance of the API
 
