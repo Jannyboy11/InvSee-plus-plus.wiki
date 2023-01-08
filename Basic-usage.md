@@ -6,6 +6,8 @@
 To obtain the spectator inventory for the target, regardless whether the player is online or not, you can use the following snippet:
 
 ```java
+package com.example;
+
 import com.janboerman.invsee.spigot.api.InvseeAPI;
 import com.janboerman.invsee.spigot.api.MainSpectatorInventory;
 import com.janboerman.invsee.spigot.api.response.*;
