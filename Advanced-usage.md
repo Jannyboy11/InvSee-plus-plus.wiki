@@ -11,7 +11,7 @@ These methods save InvSee++ from having to do UUID lookups, so it is recommended
 
 ### Changing how UUID lookups work (Unstable API!)
 
-Speaking of UUID lookups, it is possible to change the behaviour of UUID lookups, but this api design is **NOT FINAL** and **MAY CHANGE AT ANY TIME**. If you use these APIs, it is strongly recommended that you maintain your own fork of InvSee++.
+Speaking of UUID lookups, it is possible to change the behaviour of UUID lookups, but this api design is **NOT FINAL** and **MAY CHANGE AT ANY TIME**. If you use these APIs, it is **strongly recommended** that you maintain your own fork of InvSee++.
 
 Having said that, let us see some code samples.
 The snippet below shows how to obtain the lookuper:
