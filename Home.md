@@ -3,6 +3,27 @@
 This is where you can find information on the InvSee++ API. This wiki contains code examples and how-tos.
 Note that the API is licensed under the [LGPLv2.1](https://github.com/Jannyboy11/InvSee-plus-plus/blob/master/LICENSE.txt), meaning it is free to use, modify and distribute. Using the API from your own plugin does not require you to adopt the same license. 😄
 
+InvSee++ is available via GitHub Packages. If you're using Maven you can add the following to your pom:
+```xml
+<repositories>
+    <!-- other repositories... -->
+    <repository>
+        <id>github-jannyboy11-invsee++-repo</id>
+        <url>https://maven.pkg.github.com/Jannyboy11/InvSee-plus-plus</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <!-- other dependencies... -->
+    <dependency>
+        <groupId>com.janboerman.invsee</groupId>
+        <artifactId>spigot_plugin</artifactId>
+        <version>0.19.8-SNAPSHOT</version>
+        <scope>provided</scope>
+    </dependency>
+</dependencies>
+```
+
 ## Getting your instance of the API
 
 In your plugin.yml add InvSee++ to the list of dependencies:
