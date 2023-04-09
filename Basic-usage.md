@@ -86,7 +86,7 @@ This list of reasons can **not** be relied upon as being exhaustive. In the futu
 InvSee++ responds with these reasons in the following cases:
 - `TargetDoesNotExist`: If no player with the provided username or uuid exists. This reason hardly ever occurs since this only happens when the provided username is not registered to a Minecraft account at Mojang, or the plugin cannot connect to Mojang's REST Api.
 - `TargetHasExemptPermission`: If the target player is exempted from being spectated, i.e. they own the [permission node](https://github.com/Jannyboy11/InvSee-plus-plus#permissions) `invseeplusplus.exempt.invsee` or `invseeplusplus.exempt.endersee`.
-- `OfflineSupportDisabled`: If offline-support is disabled in InvSee++'s config.yml (actually, it's more sophisticated than this, but we'll get to that [later](https://github.com/Jannyboy11/InvSee-plus-plus/wiki/Customising-spectator-inventories#offline-support))
+- `OfflineSupportDisabled`: If offline-support is disabled in InvSee++'s config.yml (actually, it's more sophisticated than this, but we'll get to that [later](https://github.com/Jannyboy11/InvSee-plus-plus/wiki/Customising-spectator-inventories#offline-player-support))
 - `ImplementationFault`: If for whatever reason the inventory provider failed (currently only happens for offline inventories from PerWorldInventory).
 - `UnknownReason`: This reason is currently used by the `SpectateResponse#fromOptional(java.util.Optional)` factory method, but this is not currently used inside InvSee++ itself.
 
