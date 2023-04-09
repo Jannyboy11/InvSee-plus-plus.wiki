@@ -24,9 +24,7 @@ InvSee++ is available as a Maven dependency via [GitHub Packages](https://github
 </dependencies>
 ```
 
-## Javavadocs
-
-Available on [GitHub Pages](https://Jannyboy11.github.io/InvSee-plus-plus/javadoc/).
+Javadocs for the InvSee++ API is available on [GitHub Pages](https://Jannyboy11.github.io/InvSee-plus-plus/javadoc/).
 
 ## Getting your instance of the API
 
