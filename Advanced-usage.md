@@ -1,14 +1,3 @@
-### Providing UUIDs
-
-So far we've looked at Api methods that can create or open the spectator inventory given the username of the target player. But there are other methods as well:
-
-If you know the unique id (UUID) of the target in addition to the username, then you can use the following methods:
-- `InvseeAPI#mainSpectatorInventory(UUID playerId, String playerName, String title, boolean offlineSupport, Mirror<PlayerInventorySlot> mirror)`
-- `InvseeAPI#enderSpectatorInventory(UUID playerId, String playerName, String title, boolean offlineSupport, Mirror<EnderChestSlot> mirror)`
-- `InvseeAPI#spectateInventory(Player spectator, UUID targetId, String targetName, String title, boolean offlineSupport, Mirror<PlayerInventorySlot> mirror)`
-- `InvseeAPI#spectateEnderChest(Player spectator, String targetName, String title, boolean offlineSupport, Mirror<EnderChestSlot> mirror)`
-These methods save InvSee++ from having to do UUID lookups, so it is recommended to use these methods where possible.
-
 ### Changing how UUID lookups work (Unstable API!)
 
 Speaking of UUID lookups, it is possible to change the behaviour of UUID lookups, but this api design is **NOT FINAL** and **MAY CHANGE AT ANY TIME**. If you use these APIs, it is **strongly recommended** that you maintain your own fork of InvSee++.
