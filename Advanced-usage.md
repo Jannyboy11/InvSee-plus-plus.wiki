@@ -75,7 +75,7 @@ NamesAndUUIDs lookup = api.namesAndUuidsLookup();
 DataSource session = myPlugin.getSession();
 
 List<UUIDResolveStrategy> uuidResolveStrategies = lookup.uuidResolveStrategies;
-uuidResolveStrategies.add(3, new DatabaseStrategy(session, runnable -> myPlugin.getServer().getScheduler().runTaskAsynchronously(myPlugin, runnable)));
+uuidResolveStrategies.add(3, new DatabaseStrategy(session, api.getScheduler()::executeAsync));
 ```
 
 This would ensure that InvSee++ attempts to use the DatabaseStrategy *after* it tried to get it from an online player, recently logged out players, or Paper's cache, but *before* it tries to attempt to obtain the UUID via the permission plugin.
