@@ -1,6 +1,6 @@
 ## Creating a spectator inventory
 
-[`SpectatorInventory`s](https://github.com/Jannyboy11/InvSee-plus-plus/blob/master/Spigot_Common/src/main/java/com/janboerman/invsee/spigot/api/SpectatorInventory.java) are at the heart at InvSee++. They provide access to the target player's items.
+[`SpectatorInventory`s](https://github.com/Jannyboy11/InvSee-plus-plus/blob/master/InvSee%2B%2B_Common/src/main/java/com/janboerman/invsee/spigot/api/SpectatorInventory.java) are at the heart at InvSee++. They provide access to the target player's items.
 
 ### Spectating the player's main inventory
 To obtain the spectator inventory for the target, regardless whether the player is online or not, you can use the following snippet:
