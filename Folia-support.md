@@ -1,0 +1,6 @@
+Since version 0.20.0, InvSee++ supports the [Folia](https://papermc.io/software/folia) server software. This server software throws away many of the implicit assumptions that Bukkit plugins could make because there was only a single main thread that ticked everything in the Minecraft world.
+
+Folia changes this around by introducing multiple region schedulers, explained [here](https://docs.papermc.io/folia/reference/region-logic).
+To accommodate for this change, InvSee++ introduced its own [Scheduler]() abstraction, obtainable via InvseeAPI#getScheduler(https://github.com/Jannyboy11/InvSee-plus-plus/blob/master/InvSee%2B%2B_Common/src/main/java/com/janboerman/invsee/spigot/api/Scheduler.java). There are two implementations, the FoliaScheduler that is created when InvSee++ is running on Folia, and there is the DefaultScheduler that is a BukkitScheduler-based fallback implementation.
+
+When InvSee++ is running on Folia, all CompletableFuture's returned by InvSee++ for spectating a specific target's inventory or enderchest, this CompletableFuture will complete in a thread scheduled by the target's own entity scheduler. If the target is offline, then the CompletableFuture will complete in a thread scheduled by the GlobalRegionScheduler. This makes it safe to make modifications to the SpectatorInventory.
