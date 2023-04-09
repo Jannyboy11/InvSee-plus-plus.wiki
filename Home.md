@@ -18,7 +18,7 @@ InvSee++ is available as a Maven dependency via [GitHub Packages](https://github
     <dependency>
         <groupId>com.janboerman.invsee</groupId>
         <artifactId>spigot_plugin</artifactId>
-        <version>0.19.8-SNAPSHOT</version>
+        <version>0.21.1-SNAPSHOT</version>
         <scope>provided</scope>
     </dependency>
 </dependencies>
