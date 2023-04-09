@@ -20,6 +20,15 @@ Then, use one of the following methods to customise the inventory creation proce
 
 These 'withers' always return the same CreationOptions again, so you can chain method calls to create your desired CreationOptions. The options themselves will be explained below.
 
+The CreationOptions can be used by passing them to one of the following InvseeAPI methods:
+* `#mainSpectatorInventory(HumanEntity target, CreationOptions<PlayerInventorySlot> options)`
+* `#mainSpectatorInventory(String targetName, CreationOptions<PlayerInventorySlot> options)`
+* `#mainSpectatorInventory(UUID targetId, String targetName, CreationOptions<PlayerInventorySlot> options)`
+* `#spectateInventory(Player spectator, String targetName, CreationOptions<PlayerInventorySlot> options)`
+* `#spectateInventory(Player spectator, UUId targetId, String targetName, CreationOptions<PlayerInventorySlot> options)`
+
+..and similar for spectating the ender chest: `#enderSpectatorInventory` and `#spectateEnderChest`.
+
 ## CreationOption parameters
 
 ### Title
