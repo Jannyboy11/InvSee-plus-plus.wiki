@@ -1,26 +1,75 @@
-### Customisations
+# SpectatorInventory Customisations
 
-The InvseeAPI provides several ways to customise the requested SpectatorInventory. This is done using simple method overloading. In the [previous article](https://github.com/Jannyboy11/InvSee-plus-plus/wiki/Basic-usage#creating-a-spectator-inventory) we saw `InvseeAPI#mainSpectatorInventory(String)` and `InvSeeAPI#EnderSpectatorInventory(String)` but there are more options. The most complete ones are:
-- `InvSeeAPI#mainSpectatorInventory(String, String, boolean, Mirror)` and
-- `InvseeAPI#enderSpectatorInventory(String, String, boolean Mirror)`.
+Customisations to the SpectatorInventories can be done via the [`CreationOptions`](https://github.com/Jannyboy11/InvSee-plus-plus/blob/master/InvSee%2B%2B_Common/src/main/java/com/janboerman/invsee/spigot/api/CreationOptions.java) class.
+You can create an instance of this class by using the static factory methods `CreationOptions#of(...)`, `CreationOptions#defaultMainInventory(Plugin)` or `CreationOptions#defaultEnderInventory(Plugin)`.
+If you want to use the values for these options configured in InvSee++'s own config, use one of the following methods:
+- `InvseeAPI#mainInventoryCreationOptions(Player spectator)` --> will respect bypass exempt permission
+- `InvseeAPI#enderInventoryCreationOptions(Player spectator)` --> will respect bypass exempt permission
+- `InvseeAPI#mainInventoryCreationOptions()` --> will not be able to bypass target's exemption status
+- `InvseeAPI#enderInventoryCreationOptions()` --> will not be able to bypass target's exemption status
 
-If we spell out the parameter names we get:
-- `mainSpectatorInventory(String targetName, String title, boolean offlineSupport, Mirror<PlayerInventorySlot> mirror)` and
-- `enderSpectatorInventory(String targetName, String title, boolean offlineSupport, Mirror<EnderChestSlot> mirror)`.
+These four methods always return new instances.
 
-Defaults for these values (other than the `targetName` of course) are provided by InvSee++, based on the config.yml file.
+Then, use one of the following methods to customise the inventory creation process:
+* `withTitle(Title)` to customise the title of the opened inventory.
+* `withOfflinePlayerSupport(boolean)` to customise whether InvSee++ will create the SpectatorInventory in case the target player is offline.
+* `withUnknownPlayerSupport(boolean)` to customise whether InvSee++ will create the SpectatorInventory in case the target has not been on the server before.
+* `withBypassExemptedPlayers(boolean)` to customise whether the spectator can bypass the target's exemption status.
+* `withLogOptions(LogOptions)` to customise how interactions with the created SpectatorInventory should be logged.
+* `withMirror(Mirror)` to customise the view of the spectating player.
 
-#### Title
+These 'withers' always return the same CreationOptions again, so you can chain method calls to create your desired CreationOptions. The options themselves will be explained below.
 
-This is as simple as it sounds. The `title` String provided will be the title that is shown to admin players when the inventory is opened through `adminPlayer.openInventory(spectatorInventory)`.
+## CreationOption parameters
 
-#### Offline support
+### Title
 
-The `offlineSupport` parameter allows you to ignore InvSee++'s configured value for `enable-offline-player-support` in the config.yml. When `true` is provided then InvSee++ will *always* try to create a SpectatorInventory, regardless of whether the player is online. This means you will never get a SpectateResponse that fails with reason OfflineSupportDisabled.
+The `withTitle` method is used the customise the title of the to-be-created SpectatorInventory. Title is a function from Target to String, meaning you could implement it using a lambda expression. It's also possible to provide a constant Title using the factory method `Title#of(String)`.
+
+### Offline player support
+
+The `withOfflinePlayerSupport` method customises whether the InvseeAPI will attempt to create a SpectatorInventory for a target player who is offline. When `true` is provided then InvSee++ will *always* try to create a SpectatorInventory, regardless of whether the player is online. This means you will never get a SpectateResponse that fails with reason OfflineSupportDisabled.
 
 Similarly, when `offlineSupport` is `false`, then the InvseeAPI will *not* even bother trying to create an offline spectator inventory - you will **only** get a SpectateResponse that succeeds if the target player is online.
 
-#### Mirror
+### Unknown player support
+
+Similar to offline player support, this option allows you to configure whether the InvseeAPI will attempt to create a SpectatorInventory if the target player has not logged on to the server before. Pass `true` if you want to allow SpectatorInventories for players who have not been on the server before. Pass `false` to disallow the creation of a SpectatorInventory if the player has not been on the server before.
+
+### Bypass exempted players
+
+When this option is set to `true`, the InvseeAPI will ignore whether the target player has the `invseeplusplus.exempt.invsee` or `invseeplusplus.exempt.endersee` permission. When `false` is provided, the InvseeAPI will respect these exemption permissions.
+
+You can check whether a player has the bypass-exempt permission using Bukkit's permission api: `player.hasPermission(Exempt.BYPASS_EXEMPT_INVENTORY)` or `player.hasPermission(Exempt.BYPASS_EXEMPT_ENDERCHEST)`
+
+### Logging options
+
+LogOptions is the class for configuring the logging options. New instances can be created using `LogOptions#of(LogGranularity, Set<LogTarget>, EnumMap<LogTarget, String>)`. The parameters will be explained below:
+
+#### LogGranularity - when should changes to the SpectatorInventory be logged?
+- Use `LOG_NEVER` to not log any changes.
+- Use `LOG_ON_CLOSE` to log the changes to the spectator inventory when spectating player closes the inventory.
+- Use `LOG_EVERY_CHANGE` to log the changes after _every_ inventory click.
+
+#### LogTarget - where should changes to the SpectatorInventory be logged?
+- Use `LogTarget.CONSOLE` to only log to the console.
+- Use `LogTarget.SERVER_LOG_FILE` to log to the latest.log. If this option is used, the changes will also be logged to the console.
+- Use `LogTarget.PLUGIN_LOG_FILE` to log changes to `_global.log` file in InvSee++'s data folder.
+- Use `LogTarget.SPECTATOR_LOG_FILE` to log changes to the `<uuid>.log` file in InvSee++'s data folder.
+
+You can provide a java.util.Set in order to mix and match LogTargets.
+
+#### Log formats
+You can set the format strings that will be used by the loggers, separate for each LogTarget. There are some special macros that will be replaced:
+- `<spectator_uuid>` to log the UUID of the spectating player.
+- `<spectator_name>` to log the username of the spectating player.
+- `<taken>` to log the items taken from the SpectatorInventory.
+- `<given>` to log the items given to the SpectatorInventory.
+` `<target>` to log the target player of the SpectatorInventory.
+
+There is also `LogOptions#empty()` to obtain LogOptions that never log any changes.
+
+### Mirror
 
 Mirrors enable you to change the order of the slots in which admin players *see* the items. Let us draw a schematic first:
 
@@ -100,7 +149,7 @@ We also note that EnderChestSlot has 54 enum constants, that is because the [Pur
 
 **Imporatant** Note that Mirrors only change the *perspective* of admin players - they DO NOT change the order of slots of the SpectatorInventory. This means it is completely safe to assume that `mainSpectatorInventory.getItem(PlayerInventorySlot.ARMOUR_BOOTS.defaultIndex())` will *always* return the ItemStack at the boots armour slot!
 
-### Going one step further.
+## Going one step further.
 
 We've now learned how we can customise the default properties of spectator inventories, but it is also possible to customise those properties on a per-window basis! In other words, it is possible for two different admin players to spectate the same target player simultaniously, both using different inventory titles and mirrors!
 To achieve this, use the Api methods:
