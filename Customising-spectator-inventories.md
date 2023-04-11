@@ -162,7 +162,7 @@ We also note that EnderChestSlot has 54 enum constants, that is because the [Pur
 
 We've now learned how we can customise the default properties of spectator inventories, but it is also possible to customise those properties on a per-window basis! In other words, it is possible for two different admin players to spectate the same target player simultaniously, both using different inventory titles and mirrors!
 To achieve this, use the Api methods:
-- `InvseeAPI#spectateInventory(Player spectator, String targetName, String title, boolean offlineSupport, Mirror<PlayerInventorySlot> mirror)`
-- `InvseeAPI#spectateEnderChest(Player spectator, String targetName, String title, boolean offlineSupport, Mirror<EnderChestSlot> mirror)`
+- `InvseeAPI#spectateInventory(Player spectator, String targetName, CreationOptions<PlayerInventorySlot> options)`
+- `InvseeAPI#spectateEnderChest(Player spectator, String targetName, CreationOptions<EnderChestSlot> options)`
 Both of these methods return a CompletableFuture<Void>, meaning that the Api deals with NotCreatedReasons internally.
 
