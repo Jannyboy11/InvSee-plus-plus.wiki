@@ -3,7 +3,7 @@
 This is where you can find information on the InvSee++ API. This wiki contains code examples and how-tos.
 Note that the API is licensed under the [LGPLv2.1](https://github.com/Jannyboy11/InvSee-plus-plus/blob/master/LICENSE.txt), meaning it is free to use, modify and distribute. Using the API from your own plugin does not require you to adopt the same license. 😄
 
-InvSee++ is available as a Maven dependency via Repsy or [GitHub Packages](https://github.com/Jannyboy11?tab=packages&repo_name=InvSee-plus-plus). If you're using Maven you can add the following to your pom.xml:
+InvSee++ is available as a Maven dependency via Repsy or [GitHub Packages](https://github.com/Jannyboy11?tab=packages&repo_name=InvSee-plus-plus). Note that the use of GitHub Packages [requires](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-apache-maven-registry#authenticating-with-a-personal-access-token) that you set up authentication. If you're using Maven you can add the following to your pom.xml:
 ```xml
 <repositories>
     <!-- other repositories... -->
