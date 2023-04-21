@@ -13,6 +13,7 @@ InvSee++ is available as a Maven dependency via Repsy or [GitHub Packages](https
         <id>jannyboy11-repsy</id>
         <url>https://repo.repsy.io/mvn/jannyboy11/minecraft</url>
     </repository>
+
     <!-- releases repository -->
     <repository>
         <id>github-jannyboy11-invsee++-repo</id>
