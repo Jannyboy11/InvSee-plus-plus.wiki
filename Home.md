@@ -26,7 +26,7 @@ InvSee++ is available as a Maven dependency via Repsy or [GitHub Packages](https
     <dependency>
         <groupId>com.janboerman.invsee</groupId>
         <artifactId>invsee-plus-plus_plugin</artifactId>
-        <version>0.21.3-SNAPSHOT</version>
+        <version>0.21.5-SNAPSHOT</version>
         <scope>provided</scope>
     </dependency>
 </dependencies>
