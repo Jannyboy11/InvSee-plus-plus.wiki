@@ -26,13 +26,13 @@ InvSee++ is available as a Maven dependency via Repsy or [GitHub Packages](https
     <dependency>
         <groupId>com.janboerman.invsee</groupId>
         <artifactId>invsee-plus-plus_plugin</artifactId>
-        <version>0.21.11-SNAPSHOT</version>
+        <version>0.21.11-SNAPSHOT</version> <!-- Note: omit '-SNAPSHOT' suffix when using the releases repository -->
         <scope>provided</scope>
     </dependency>
 </dependencies>
 ```
 
-Javadocs for the InvSee++ API is available on [GitHub Pages](https://Jannyboy11.github.io/InvSee-plus-plus/javadoc/).
+[Javadocs](https://Jannyboy11.github.io/InvSee-plus-plus/javadoc/) for the InvSee++ API is available on GitHub Pages.
 
 ## Getting your instance of the API
 
