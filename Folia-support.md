@@ -1,5 +1,4 @@
 Edit 2023/08/31: There is a [known game-breaking bug](https://github.com/PaperMC/Folia/issues/144) with InvSee++ on Folia; use in production is strongly disrecommended until fixed. For this reason Folia support has been disabled since version 0.24.0.
-
 Below you can read the old wiki article:
 
 Since version 0.20.0, InvSee++ experimentally supports the [Folia](https://papermc.io/software/folia) server software. This server software throws away many of the implicit assumptions that Bukkit plugins could make because there was only a single main thread that ticked everything in the Minecraft world.
