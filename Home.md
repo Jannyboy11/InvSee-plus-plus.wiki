@@ -26,7 +26,7 @@ InvSee++ is available as a Maven dependency via Repsy or [GitHub Packages](https
     <dependency>
         <groupId>com.janboerman.invsee</groupId>
         <artifactId>invsee-plus-plus_plugin</artifactId>
-        <version>0.24.1-SNAPSHOT</version> <!-- Note: omit '-SNAPSHOT' suffix when using the releases repository -->
+        <version>0.24.5-SNAPSHOT</version> <!-- Note: omit '-SNAPSHOT' suffix when using the releases repository -->
         <scope>provided</scope>
     </dependency>
 </dependencies>
@@ -46,7 +46,7 @@ In your onEnable, obtain the InvSee++ plugin instance and get the API instance:
 ```java
 package com.example;
 
-import com.janboerman.invsee.spigot.InvseePlusPlus;
+import com.janboerman.invsee.spigot.api.InvseePlusPlus;
 import com.janboerman.invsee.spigot.api.InvseeAPI;
 
 import org.bukkit.plugin.java.JavaPlugin;
