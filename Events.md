@@ -4,4 +4,5 @@ InvSee++ currently provides two events, in the package `com.janboerman.invsee.ap
 
 `SpectatorInventorySaveEvent` is called when the contents of a SpectatorInventory is saved to the data file of the target player. This happens when plugins call InvseeAPI#save(..), or when a spectator finishes spectating the SpectatorInventory and closes the window. Note that this event implements `Cancellable`, so other plugins can prevent a save from happening!
 
-`SpectatorInventoryOfflineCreatedEvent` is called when a SpectatorInventory is created while the target player is online. Use this to detect obtain the original contents of an offline player's inventory (or ender chest), before another plugin or spectator modifies it.
+`SpectatorInventoryOfflineCreatedEvent` is called when a SpectatorInventory is created while the target player is online. Use this to detect obtain the original contents of an offline player's inventory (or ender chest), before another plugin or spectator modifies it.<br>
+To detect whether a SpectatorInventory targeting an _online_ player is opened, use Bukkit's InventoryOpenEvent.
