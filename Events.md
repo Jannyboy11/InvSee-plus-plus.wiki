@@ -1,6 +1,6 @@
-InvSee++ currently provides two events, in the package `com.janboerman.invsee.api.event`:
-- SpectatorInventorySaveEvent
-- SpectatorInventoryOfflineCreatedEvent
+InvSee++ currently provides two events, in the package [`com.janboerman.invsee.api.event`](https://jannyboy11.github.io/InvSee-plus-plus/javadoc/com/janboerman/invsee/spigot/api/event/package-summary.html):
+- [SpectatorInventorySaveEvent](https://jannyboy11.github.io/InvSee-plus-plus/javadoc/com/janboerman/invsee/spigot/api/event/SpectatorInventorySaveEvent.html)
+- [SpectatorInventoryOfflineCreatedEvent](https://jannyboy11.github.io/InvSee-plus-plus/javadoc/com/janboerman/invsee/spigot/api/event/SpectatorInventoryOfflineCreatedEvent.html)
 
 `SpectatorInventorySaveEvent` is called when the contents of a SpectatorInventory is saved to the data file of the target player. This happens when plugins call InvseeAPI#save(..), or when a spectator finishes spectating the SpectatorInventory and closes the window. Note that this event implements `Cancellable`, so other plugins can prevent a save from happening!
 
