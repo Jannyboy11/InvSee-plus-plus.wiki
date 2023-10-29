@@ -10,7 +10,7 @@ InvseeAPI api = ...
 NamesAndUUIDs lookup = api.namesAndUuidsLookup();
 ```
 
-Now, the lookuper maintains two lists of resolving strategies that are used internally: `uuidResolveStrategies` and `nameResolveStrategies`. Both follow the same pattern: `UUIDResolveStrategy` tries to resolve a UUID for a given username, and `NameResolveStrategy` tries to resolve a username for a given UUID. InvSe++ just traverses these lists from front to back, until a strategy succeeds. A collection of built-in strategies can be found [here](https://github.com/Jannyboy11/InvSee-plus-plus/tree/master/Spigot_Common/src/main/java/com/janboerman/invsee/spigot/api/resolve).
+Now, the lookuper maintains two lists of resolving strategies that are used internally: `uuidResolveStrategies` and `nameResolveStrategies`. Both follow the same pattern: `UUIDResolveStrategy` tries to resolve a UUID for a given username, and `NameResolveStrategy` tries to resolve a username for a given UUID. InvSe++ just traverses these lists from front to back, until a strategy succeeds. A collection of built-in strategies can be found [here](https://jannyboy11.github.io/InvSee-plus-plus/javadoc/com/janboerman/invsee/spigot/api/resolve/package-summary.html).
 
 At the time of writing, the order of strategies is as follows:
 1. Get it from the player in case they are online.
